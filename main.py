@@ -52,7 +52,7 @@ from abc import ABC, abstractmethod
 # e_p1 = ElectronicProduct("Iphone", 1200, ["phone", "laptop"], "True", 2020)
 # e_p2 = ElectronicProduct("Nokia", 200, ["phone"], "False", 2022)
 # setattr(e_p1, "waranty_year", 2023)
-# e_p2.categories.append(["Keyboard", "mouse"])
+# e_p2.categories.extend(["Keyboard", "mouse"])
 # print(e_p1.name)
 # print(e_p1.price)
 # print(e_p1.__dict__)
@@ -115,10 +115,7 @@ class FootballTeam(Team):
 
     @staticmethod
     def is_full_team(players):
-        if len(players) >= 11:
-            return True
-        else:
-            return False
+        return len(players) >= 11
 
 
 p = FootballTeam("Paxtakor", "K.Tadjiyev", ["Pavel Pavlyuchenko", "Vladimir Nazarov",
@@ -126,8 +123,13 @@ p = FootballTeam("Paxtakor", "K.Tadjiyev", ["Pavel Pavlyuchenko", "Vladimir Naza
     "Abdulla Abdullayev", "Mukhammadkodir Khamraliev", "Bekhruz Askarov",
     "Odiljon Khamrobekov", "Dragan Ceran", "Sardor Rashidov", "Przemyslaw Banaszak", "Pulatkhuja Kholdorkhonov"], "Uzbekistan", "Paxtakor_stadium" )
 
-p.players.append([ "Dostonbek Khamdamov", "Khozimat Erkinov", "Abbosbek Fayzullaev"])
-
+p.players.extend([ "Dostonbek Khamdamov", "Khozimat Erkinov", "Abbosbek Fayzullaev"])
+print(getattr(p, "team_name"))
+setattr(p, "stadium", "Bunyodkor")
+print(p.__dict__)
+del p.stadium
+if not hasattr(p, "stadium"):
+    print(f"Jamoaning stadioni yo'q")
 
 
 
